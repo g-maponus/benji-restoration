@@ -11,7 +11,7 @@ import FilterBar from "@/components/projects/FilterBar";
 import ProjectGrid from "@/components/projects/ProjectGrid";
 import ProjectModal from "@/components/projects/ProjectModal";
 import { projects, type Project } from "@/data/projects";
-import type { ServiceTag } from "@/data/services";
+import { services, type ServiceTag } from "@/data/services";
 
 function ProjectsContent() {
   const searchParams = useSearchParams();
@@ -21,8 +21,8 @@ function ProjectsContent() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   useEffect(() => {
-    const filter = searchParams.get("filter") as ServiceTag | null;
-    if (filter) setActiveFilter(filter);
+    const filter = searchParams.get("filter");
+    if (filter && services.some((s) => s.tag === filter)) setActiveFilter(filter as ServiceTag);
   }, [searchParams]);
 
   const filtered = useMemo(() => {

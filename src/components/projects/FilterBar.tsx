@@ -1,19 +1,9 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import type { ServiceTag } from "@/data/services";
+import { services, type ServiceTag } from "@/data/services";
 
-interface Filter {
-  label: string;
-  tag: ServiceTag;
-}
-
-const filters: Filter[] = [
-  { label: "Historic Restoration", tag: "historic-restoration" },
-  { label: "Additions & New Construction", tag: "additions-new-construction" },
-  { label: "Window Restoration", tag: "window-restoration" },
-  { label: "Custom Milwork & Interiors", tag: "custom-milwork-interiors" },
-];
+const filters = services.map((s) => ({ label: s.title, tag: s.tag }));
 
 interface Props {
   active: ServiceTag | null;
@@ -25,6 +15,7 @@ export default function FilterBar({ active, onChange }: Props) {
     <div className="flex flex-wrap gap-3 justify-center">
       <button
         onClick={() => onChange(null)}
+        aria-pressed={active === null}
         className={cn(
           "font-body text-[11px] tracking-[1.5px] uppercase px-5 py-2.5 border transition-all duration-300",
           active === null
@@ -38,6 +29,7 @@ export default function FilterBar({ active, onChange }: Props) {
         <button
           key={f.tag}
           onClick={() => onChange(active === f.tag ? null : f.tag)}
+          aria-pressed={active === f.tag}
           className={cn(
             "font-body text-[11px] tracking-[1.5px] uppercase px-5 py-2.5 border transition-all duration-300",
             active === f.tag
