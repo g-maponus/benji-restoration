@@ -3,9 +3,8 @@ import ServiceIcon from "./Icons";
 
 const tagToIcon: Record<ServiceTag, "manor" | "crane" | "window" | "sofa"> = {
   "historic-restoration": "manor",
-  "additions-new-construction": "crane",
-  "window-restoration": "window",
-  "custom-milwork-interiors": "sofa",
+  additions: "crane",
+  "interior-remodels": "sofa",
 };
 
 interface Props {

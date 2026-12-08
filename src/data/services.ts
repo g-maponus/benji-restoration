@@ -1,8 +1,4 @@
-export type ServiceTag =
-  | "historic-restoration"
-  | "additions-new-construction"
-  | "window-restoration"
-  | "custom-milwork-interiors";
+export type ServiceTag = "historic-restoration" | "additions" | "interior-remodels";
 
 export interface Service {
   title: string;
@@ -16,28 +12,27 @@ export const services: Service[] = [
     title: "Historic Restoration",
     tag: "historic-restoration",
     description:
-      "Preserving architectural heritage with meticulous attention to period-accurate materials, techniques, and craftsmanship.",
+      "Exteriors, porches and decks brought back to how they were built: custom-milled cypress siding, rebuilt columns and railings, and modern materials where they make the work last longer.",
     icon: "manor",
   },
   {
-    title: "Additions & New Construction",
-    tag: "additions-new-construction",
+    title: "Additions",
+    tag: "additions",
     description:
-      "Seamlessly blending new construction with existing character, built to stand for another century.",
+      "Bedrooms, dens and sunrooms that match the existing house, from the brick and eaves to the roofline, so the new work looks like it was always there.",
     icon: "crane",
   },
   {
-    title: "Window Restoration",
-    tag: "window-restoration",
+    title: "Interior Remodels",
+    tag: "interior-remodels",
     description:
-      "Restoring original windows to full function and beauty — preserving the glass, the hardware, and the history.",
-    icon: "window",
-  },
-  {
-    title: "Custom Milwork & Interiors",
-    tag: "custom-milwork-interiors",
-    description:
-      "Handcrafted moldings, cabinetry, and interior details that honor the home's original design language.",
+      "Bathrooms, guest houses, offices and whole-house remodels, built with period-appropriate detail and finishes made to last.",
     icon: "sofa",
   },
 ];
+
+export const serviceLabel: Record<ServiceTag, string> = {
+  "historic-restoration": "Historic Restoration",
+  additions: "Additions",
+  "interior-remodels": "Interior Remodels",
+};

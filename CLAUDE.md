@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Marketing website for Benji Restoration, a historic construction & restoration company in McKinney, Texas. Static site with no backend — the contact form is currently UI-only (no submission handler).
+Marketing website for Benji Restoration, a historic construction & restoration company in McKinney, Texas. Mostly static site. The contact form posts to `/api/contact`, which emails the lead to Ian via Resend (env: `RESEND_API_KEY`, optional `CONTACT_TO`, `CONTACT_FROM`). Business contact details live in `src/lib/business.ts`.
 
 ## Commands
 
@@ -24,8 +24,8 @@ Next.js 15 App Router with React 19, Tailwind CSS 3, and Motion (framer-motion s
 **Contact modal** is a shared overlay managed by lifted state in each page component (`contactOpen` / `setContactOpen`). `onContactClick` is threaded through Navbar, Hero, CTA, and Footer.
 
 **Data layer** is static TypeScript arrays in `src/data/`:
-- `services.ts` — defines `ServiceTag` union type and the 4 services (used for filtering and service cards)
-- `projects.ts` — `Project[]` with tags, images, and optional YouTube videos
+- `services.ts` — defines `ServiceTag` union type and the 3 services (Historic Restoration, Additions, Interior Remodels), used for filtering and service cards
+- `projects.ts` — real completed projects (`Project[]`) with before/after photos in `public/projects/<id>/`. No client names or street addresses. `pair` drives the before/after slider (`components/projects/BeforeAfter.tsx`).
 
 **Component organization:**
 - `components/sections/` — homepage sections
@@ -46,7 +46,7 @@ Next.js 15 App Router with React 19, Tailwind CSS 3, and Motion (framer-motion s
 
 **Utility class:** `.section-padding` (defined in `globals.css`) for consistent horizontal padding.
 
-**Images:** Remote images from `images.unsplash.com` are allowed in `next.config.ts`. Project thumbnails currently use local placeholder paths.
+**Images:** Project photos are local JPGs served through `next/image`. The Benji House and About sections still use placeholders (no Dowell House or founder photos yet).
 
 ## Key Patterns
 

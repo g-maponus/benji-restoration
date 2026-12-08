@@ -1,2 +1,0 @@
-Place hero.jpg in this directory.
-Also add any project images here.

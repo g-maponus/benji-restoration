@@ -5,10 +5,11 @@ import Link from "next/link";
 import { useAnimationsEnabled } from "@/context/animations";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
+import BeforeAfter from "@/components/projects/BeforeAfter";
 
 export default function RecentProjects() {
   const animated = useAnimationsEnabled();
-  const featured = projects.slice(0, 3);
+  const featured = projects.filter((p) => p.featured && p.pair).slice(0, 3);
 
   return (
     <section className="bg-slate-blue section-padding py-20 md:py-28">
@@ -24,13 +25,17 @@ export default function RecentProjects() {
             transition={{ delay: i * 0.1, duration: 0.6 }}
             className="group"
           >
-            <div className="aspect-[4/3] bg-slate-blue-light/30 flex items-center justify-center overflow-hidden">
-              <span className="font-body text-white/40 text-xs tracking-wider uppercase">
-                {p.title}
-              </span>
-            </div>
+            {p.pair && (
+              <BeforeAfter
+                before={p.pair.before}
+                after={p.pair.after}
+                alt={p.title}
+                sizes="(min-width: 768px) 33vw, 100vw"
+              />
+            )}
             <div className="mt-4">
-              <h3 className="font-heading text-white text-xl">{p.title}</h3>
+              <p className="font-body text-white/60 text-[12px] tracking-[1px]">{p.era}</p>
+              <h3 className="font-heading text-white text-xl mt-1">{p.title}</h3>
               <p className="font-body text-white/50 text-sm mt-2 line-clamp-2">{p.description}</p>
             </div>
           </motion.div>

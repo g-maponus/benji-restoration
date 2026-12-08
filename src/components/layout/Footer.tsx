@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { business } from "@/lib/business";
 
 interface Props {
   onContactClick: () => void;
@@ -11,7 +12,7 @@ export default function Footer({ onContactClick }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {/* Brand */}
           <div>
-            <h4 className="font-heading text-2xl mb-4">Benji Restoration</h4>
+            <p className="font-heading text-2xl mb-4">Benji Restoration</p>
             <p className="font-body text-sm text-white/50 leading-relaxed max-w-xs">
               Thoughtful construction &amp; restoration rooted in craft, character, and a deep
               respect for the past.
@@ -20,9 +21,9 @@ export default function Footer({ onContactClick }: Props) {
 
           {/* Links */}
           <div>
-            <h5 className="font-body text-[11px] tracking-[2px] uppercase text-slate-blue mb-5">
+            <p className="font-body text-[11px] tracking-[2px] uppercase text-slate-blue mb-5">
               Navigation
-            </h5>
+            </p>
             <ul className="space-y-3">
               {[
                 { label: "Home", href: "/#home" },
@@ -45,22 +46,22 @@ export default function Footer({ onContactClick }: Props) {
 
           {/* Contact */}
           <div>
-            <h5 className="font-body text-[11px] tracking-[2px] uppercase text-slate-blue mb-5">
+            <p className="font-body text-[11px] tracking-[2px] uppercase text-slate-blue mb-5">
               Contact
-            </h5>
+            </p>
             <ul className="space-y-3 font-body text-sm text-white/60">
               <li>
                 <span className="text-white/40 text-xs uppercase tracking-wider">Phone</span>
                 <br />
-                <a href="tel:+1234567890" className="hover:text-white transition-colors">
-                  (123) 456-7890
+                <a href={business.phoneHref} className="hover:text-white transition-colors">
+                  {business.phoneDisplay}
                 </a>
               </li>
               <li>
                 <span className="text-white/40 text-xs uppercase tracking-wider">Email</span>
                 <br />
-                <a href="mailto:info@benjirestoration.com" className="hover:text-white transition-colors">
-                  info@benjirestoration.com
+                <a href={`mailto:${business.email}`} className="hover:text-white transition-colors">
+                  {business.email}
                 </a>
               </li>
               <li>
