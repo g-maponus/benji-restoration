@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { useAnimationsEnabled } from "@/context/animations";
 
@@ -9,17 +10,21 @@ export default function About() {
   return (
     <section id="about" className="bg-cream section-padding py-20 md:py-28">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
-        {/* Portrait placeholder */}
+        {/* Portrait */}
         <motion.div
           initial={animated ? { opacity: 0, x: -30 } : { opacity: 1, x: 0 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8 }}
-          className="aspect-[3/4] bg-cream-dark flex items-center justify-center"
+          className="relative aspect-[1179/1344] bg-cream-dark overflow-hidden"
         >
-          <span className="font-body text-brown/30 text-sm tracking-wider uppercase">
-            Founder Portrait
-          </span>
+          <Image
+            src="/about/elisa-ian.jpg"
+            alt="Elisa and Ian in front of the Dowell House, holding a framed Benji poster"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
         </motion.div>
 
         {/* Bio */}
@@ -35,22 +40,26 @@ export default function About() {
             <em className="text-slate-blue font-bold">Getting It Right.</em>
           </h2>
           <p className="font-body text-brown/70 leading-relaxed mt-6">
-            Ian bought his first house in the late 1980s, a fixer-upper property in Kansas City
-            that he worked on with the help of his father for several years. That's where he first
-            learned construction: hands-on, starting with what didn't work and figuring it out from
-            there.
+            Benji Restoration is Ian and his wife, Elisa. Between them they cover both halves of
+            a historic project: the construction itself, and the design, decoration and research
+            that make sure the finished house is true to its history.
           </p>
           <p className="font-body text-brown/70 leading-relaxed mt-4">
-            He went back to school and graduated as an electrical engineer. The two things go
-            together more than people expect. Engineering teaches you to understand a system before
-            you change it, and buildings are no different.
+            Ian bought his first house in the late 1980s, a fixer-upper in Kansas City that he
+            worked on with his father for several years. He went on to graduate as an electrical
+            engineer, and the two go together more than people expect: engineering teaches you to
+            understand a system before you change it, and buildings are no different. In Dallas,
+            abroad and eventually McKinney, he has worked on every house he lived in, from
+            Victorian and Colonial Revival to Tudor and mid-century.
           </p>
           <p className="font-body text-brown/70 leading-relaxed mt-4">
-            Over the following decades — in Dallas, time spent abroad, and eventually McKinney — he
-            continued to work on every house he lived in, whether it was Victorian, Colonial
-            Revival, Tudor, or even mid-century. Each one taught him something, and by the time he
-            took on the Dowell House in 2020, he'd been doing this kind of work for over thirty
-            years.
+            Elisa leads design and decoration, and does the historical research behind each
+            project, so that every finish and detail fits the house it goes into.
+          </p>
+          <p className="font-body text-brown/70 leading-relaxed mt-4">
+            By the time they took on the Dowell House in 2020, Ian had been doing this kind of
+            work for over thirty years. He also serves as vice chair of the board of the Historic
+            Village at Chestnut Square in McKinney.
           </p>
         </motion.div>
       </div>
