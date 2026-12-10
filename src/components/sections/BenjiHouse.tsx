@@ -24,17 +24,15 @@ export default function BenjiHouse() {
       <div className="bg-cream">
         <div className="section-padding py-16 md:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            {/* Image placeholder */}
+            {/* Dowell House through the years */}
             <motion.div
               initial={animated ? { opacity: 0, x: -30 } : { opacity: 1, x: 0 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8 }}
-              className="aspect-[4/5] bg-cream-dark flex items-center justify-center"
+              className="aspect-[4/5]"
             >
-              <span className="font-body text-brown/30 text-sm tracking-wider uppercase">
-                Historic Dowell House Photo
-              </span>
+              <DowellCarousel />
             </motion.div>
 
             {/* Text */}
@@ -117,20 +115,6 @@ export default function BenjiHouse() {
           </div>
         </div>
 
-        {/* Through the years */}
-        <div className="section-padding pb-16 md:pb-24">
-          <motion.div
-            initial={animated ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8 }}
-          >
-            <h3 className="font-heading text-[clamp(28px,3.5vw,42px)] text-brown leading-[1.2] mb-8">
-              Through the <em className="text-slate-blue">Years.</em>
-            </h3>
-            <DowellCarousel />
-          </motion.div>
-        </div>
       </div>
     </section>
   );

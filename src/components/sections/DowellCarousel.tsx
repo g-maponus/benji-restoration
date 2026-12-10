@@ -32,9 +32,9 @@ export default function DowellCarousel() {
         if (e.key === "ArrowRight") go(index + 1);
         if (e.key === "ArrowLeft") go(index - 1);
       }}
-      className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-blue"
+      className="h-full flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-blue"
     >
-      <div className="relative aspect-[4/3] md:aspect-[16/9] overflow-hidden bg-brown-dark select-none">
+      <div className="relative flex-1 min-h-0 overflow-hidden bg-brown-dark select-none">
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.div
             key={index}
@@ -59,9 +59,17 @@ export default function DowellCarousel() {
           >
             <Image
               src={slide.src}
+              alt=""
+              aria-hidden
+              fill
+              sizes="200px"
+              className="object-cover scale-110 blur-2xl opacity-60 pointer-events-none"
+            />
+            <Image
+              src={slide.src}
               alt={`The Dowell House, ${slide.era}`}
               fill
-              sizes="(min-width: 1280px) 1200px, 100vw"
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-contain pointer-events-none"
               priority={index === 0}
             />
@@ -87,16 +95,16 @@ export default function DowellCarousel() {
       </div>
 
       {/* Caption + timeline */}
-      <div className="mt-6 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div className="pt-5 flex flex-col gap-3">
         <div aria-live="polite">
           <p className="font-body text-xs tracking-[0.2em] uppercase text-slate-blue">
             {pad(index + 1)} / {pad(total)}
           </p>
-          <h4 className="font-heading text-2xl md:text-3xl text-brown mt-1">{slide.era}</h4>
+          <h4 className="font-heading text-xl md:text-2xl text-brown mt-1">{slide.era}</h4>
           <p className="font-body text-brown/70 mt-1">{slide.caption}</p>
         </div>
 
-        <ol className="flex gap-2" aria-label="Choose a photo">
+        <ol className="flex gap-2 -ml-1" aria-label="Choose a photo">
           {dowellSlides.map((s, i) => (
             <li key={s.src}>
               <button
