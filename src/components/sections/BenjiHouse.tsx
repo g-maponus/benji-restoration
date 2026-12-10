@@ -3,7 +3,8 @@
 import { motion } from "motion/react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useAnimationsEnabled } from "@/context/animations";
-import DowellCarousel from "@/components/sections/DowellCarousel";
+import Carousel from "@/components/ui/Carousel";
+import { dowellSlides, restorationSlides } from "@/data/dowellHouse";
 
 export default function BenjiHouse() {
   const animated = useAnimationsEnabled();
@@ -32,7 +33,7 @@ export default function BenjiHouse() {
               transition={{ duration: 0.8 }}
               className="aspect-[4/5]"
             >
-              <DowellCarousel />
+              <Carousel slides={dowellSlides} label="The Dowell House through the years" />
             </motion.div>
 
             {/* Text */}
@@ -106,11 +107,9 @@ export default function BenjiHouse() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="order-1 lg:order-2 aspect-[4/5] bg-cream-dark flex items-center justify-center"
+              className="order-1 lg:order-2 aspect-[4/5]"
             >
-              <span className="font-body text-brown/30 text-sm tracking-wider uppercase">
-                Restoration in Progress
-              </span>
+              <Carousel slides={restorationSlides} label="Dowell House restoration in progress" interval={4000} />
             </motion.div>
           </div>
         </div>
