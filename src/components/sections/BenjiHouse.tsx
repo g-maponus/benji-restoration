@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useAnimationsEnabled } from "@/context/animations";
+import DowellCarousel from "@/components/sections/DowellCarousel";
 
 export default function BenjiHouse() {
   const animated = useAnimationsEnabled();
@@ -52,6 +53,12 @@ export default function BenjiHouse() {
                 Built in the 1870s and named after one of McKinney's founding families, the Dowell
                 House at 1104 South Tennessee Street is one of the oldest surviving homes in the city
                 and a genuine piece of local history.
+              </p>
+              <p className="font-body text-brown/70 leading-relaxed mt-4">
+                By the 1930s, as the Great Depression reshaped American taste, the house was remodeled
+                from ornate Victorian into the quieter, more restrained Colonial Revival style. While
+                its neighbors stayed Victorian, the Dowell House reinvented itself and became one of
+                the few Colonial-style homes in McKinney.
               </p>
               <p className="font-body text-brown/70 leading-relaxed mt-4">
                 It became known far beyond McKinney in 1974, when independent filmmaker Joe Camp
@@ -110,26 +117,19 @@ export default function BenjiHouse() {
           </div>
         </div>
 
-        {/* Gallery placeholders */}
+        {/* Through the years */}
         <div className="section-padding pb-16 md:pb-24">
-          <div className="grid grid-cols-2 md:grid-cols-3 grid-rows-2 gap-3">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <motion.div
-                key={i}
-                initial={animated ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className={`bg-cream-dark flex items-center justify-center ${
-                  i === 0 ? "row-span-2 h-full" : "aspect-video"
-                }`}
-              >
-                <span className="font-body text-brown/20 text-xs tracking-wider uppercase">
-                  Photo {i + 1}
-                </span>
-              </motion.div>
-            ))}
-          </div>
+          <motion.div
+            initial={animated ? { opacity: 0, y: 20 } : { opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.8 }}
+          >
+            <h3 className="font-heading text-[clamp(28px,3.5vw,42px)] text-brown leading-[1.2] mb-8">
+              Through the <em className="text-slate-blue">Years.</em>
+            </h3>
+            <DowellCarousel />
+          </motion.div>
         </div>
       </div>
     </section>
